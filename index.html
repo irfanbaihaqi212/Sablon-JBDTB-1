@@ -22,15 +22,23 @@
   <!-- Event snippet Google Ads: konversi Kontak saat tombol WhatsApp diklik -->
   <script>
     function gtag_report_conversion(url) {
+      var navigated = false;
       var callback = function () {
-        if (typeof(url) != 'undefined') {
-          window.location = url;
-        }
+        if (navigated || typeof url === 'undefined') return;
+        navigated = true;
+        window.location = url;
       };
-      gtag('event', 'conversion', {
-        'send_to': 'AW-18310752630/-gsECNWJ89IcEPbSn5tE',
-        'event_callback': callback
-      });
+      // Keep WhatsApp accessible even when the Google tag cannot respond.
+      setTimeout(callback, 1000);
+      try {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-11504213846/DWk9CLm3vsMdENa-0e0q',
+          'event_callback': callback,
+          'event_timeout': 1000
+        });
+      } catch (error) {
+        callback();
+      }
       return false;
     }
   </script>
